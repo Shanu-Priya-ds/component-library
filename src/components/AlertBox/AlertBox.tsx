@@ -1,13 +1,20 @@
-export type AlertType = 'success' | 'error' | 'warning' | 'info';
+import type { AlertBoxProps } from "../../types";
 
-export interface AlertBoxProps {
-    type: AlertType;
-    message: string;
-    onClose?: ()=>void;
-    children?:React.ReactNode;
-}
-//type,message,onClose,children are destructed elements
-function AlertBox({type,message,onClose,children}:AlertBoxProps){
+/**
+ * AlertBox — displays a styled notification banner.
+ *
+ * @example
+ * // Basic alert with a close button
+ * <AlertBox type="success" message="Saved!" onClose={() => setShow(false)} />
+ *
+ * // Alert with extra content via children
+ * <AlertBox type="warning" message="Low stock">
+ *   <p className="text-sm">Only 2 items left.</p>
+ * </AlertBox>
+ *
+ * Note: omitting onClose hides the close button entirely.
+ */
+function AlertBox({ type, message, onClose, children }: AlertBoxProps) {
      const alertStyles = {
     success: 'bg-green-100 border-green-500 text-green-700',
     error: 'bg-red-100 border-red-500 text-red-700',
@@ -27,7 +34,7 @@ function AlertBox({type,message,onClose,children}:AlertBoxProps){
           </button>
         )}
       </div>
-      {children}
+      {children?children:""}
     </div>);
 }
 
